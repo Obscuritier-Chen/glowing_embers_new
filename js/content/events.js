@@ -21,7 +21,7 @@ Game.define('events', [
       { text: '听天由命', effects: { pop: -1, buff: 'ash_cough' }, result: '咳声停了。也有一个人，再没有醒来。' },
     ] },
   { id: 'windmill_rust', title: '风车轴的异常锈蚀', requires: { bld: { windmill: 1 } }, weight: 2, cooldown: 400,
-    text: '磨坊主发现风车主轴一夜之间爬满了白斑，铁在白灰里脆得像饼干。',
+    text: '磨坊看守发现风车主轴一夜之间爬满了白斑，铁在白灰里脆得像饼干。',
     choices: [
       { text: '试着在铁水里掺入定量白灰重铸', cost: { iron: 3, ash: 2 }, effects: { align: { tech: 2 } }, result: '新轴泛着暗哑的灰光，三天了，没有一点锈。' },
       { text: '在轴上涂抹白灰与银粉的符线', cost: { ash: 4 }, effects: { align: { magic: 2 } }, result: '符线暗了又亮。铁，似乎认下了这层灰。' },
@@ -41,6 +41,30 @@ Game.define('events', [
       { text: '请他留下，教大家唱', cost: { food: 3 }, effects: { align: { faith: 3 } }, result: '歌声飘出去很远。白灰落在歌声里，好像落得更轻了。' },
       { text: '记下歌词里提到的古老图样', effects: { align: { magic: 1 }, res: { notes: 1 } }, result: '你在本子上描下了那些扭曲的几何。' },
       { text: '送他些干粮，继续赶路', cost: { food: 2 }, result: '老人点点头，走进了灰色的地平线。' },
+    ] },
+  { id: 'frozen_pump', title: '冻裂的旧世压水泵', requires: { bld: { aqueduct: 1 } }, weight: 1.5, cooldown: 420,
+    text: '清理暗河引水渠时，泥沙下露出一台半埋的旧世铸铁压水泵。泵壳已被白灰蚀出细纹，连杆却还勉强能扳动。',
+    choices: [
+      { text: '用生铁重铸阀片，测绘杠杆结构', cost: { iron: 2, wood: 6 }, effects: { align: { tech: 2 }, res: { notes: 1 }, buff: 'pump_repaired' }, result: '新阀片咬合紧密，冰冷清澈的井水顺着铸铁嘴汩汩涌出。' },
+      { text: '以白灰拌草药油膏封填泵壳裂隙', cost: { ash: 4, herb: 2 }, effects: { align: { magic: 2 }, buff: 'pump_repaired' }, result: '灰白油膏渗进铁纹后迅速凝实，泵身竟泛出一层抗霜的微光。' },
+      { text: '在泵旁搭起公共取水棚，轮班照看', cost: { wood: 10, food: 3 }, effects: { align: { faith: 2 }, buff: 'pump_repaired' }, result: '取水不再需要争抢，人们在风雪里也有了一处互相搭手的地方。' },
+      { text: '直接敲碎拆作废铁', effects: { res: { iron: 3 } }, result: '生锈的泵壳很快成了炉边的铁块，水渠照旧慢悠悠地淌着。' },
+    ] },
+  { id: 'ash_squall', title: '突袭营地的白灰阵风', requires: { pop: 4, flags: ['fire_lit'] }, weight: 1.5, cooldown: 380,
+    text: '天色毫无征兆地暗了下来，北面的灰墙贴着冻土卷来。细密的白灰顺着门缝往里灌，篝火被压得只剩一寸蓝焰。',
+    choices: [
+      { text: '抢钉挡风木板，并记下风向与积灰厚度', cost: { wood: 12 }, effects: { align: { tech: 2 }, res: { notes: 1 } }, result: '木板咯吱作响却顶住了阵风，你顺手在木片上刻下了风口规律。' },
+      { text: '在风口撒播拌有苔藓的湿灰压尘', cost: { ash: 4, herb: 2 }, effects: { align: { magic: 2 }, res: { ash: 6 } }, result: '扬起的浮灰落到湿灰带上竟很快沉降，营地里多了一层细腻的灰粉。' },
+      { text: '把老幼聚到火塘边分粥，齐声哼起守夜调', cost: { food: 6, wood: 4 }, effects: { align: { faith: 2 }, buff: 'vigil_comfort' }, result: '风声在屋外呼啸，屋里的人背靠着背，倒也不觉得那么冷了。' },
+      { text: '各自躲进窝棚硬扛', effects: { buff: 'ash_gale' }, result: '阵风过后，营地被半尺白灰埋住，户外劳作一时寸步难行。' },
+    ] },
+  { id: 'wandering_tinker', title: '荒原上的修补匠', requires: { pop: 5 }, weight: 1.2, cooldown: 450,
+    text: '一名推着独轮手车的拾荒修补匠停在了营地外。车斗里捆着旧齿轮、干草药与几卷发脆的纸页，他只想换一口热饭和半袋炭火。',
+    choices: [
+      { text: '用口粮与煤块换下他的旧零件与草图', cost: { food: 6, coal: 4 }, effects: { align: { tech: 2 }, res: { iron: 3, notes: 2 } }, result: '草图上画着简明的轴承与风门尺寸，铁匠与学者都如获至宝。' },
+      { text: '收购他收集的变异苔藓与封灰瓶', cost: { food: 6, wood: 6 }, effects: { align: { magic: 2 }, res: { herb: 5, ash: 6 } }, result: '瓶里的白灰在炉火旁泛着微弱的暖意，远比旷野表层的纯净。' },
+      { text: '免费留他过夜，并托他为沿途流民指路', cost: { food: 5, wood: 4 }, effects: { align: { faith: 2 }, pop: 1 }, result: '修补匠临走前留下了一名同行的小学徒，说这里比荒原上任何地方都像家。' },
+      { text: '摆手婉拒，各自珍重', result: '木轮碾过白灰的声音渐渐远去，荒原重归寂静。' },
     ] },
 
   /* ===== 事件链：老学者的炼金手札（由探索触发，分幕预约） ===== */

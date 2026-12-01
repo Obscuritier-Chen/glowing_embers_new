@@ -20,6 +20,14 @@ Game.define('buffs', [
     effects: [{ key: 'res:wood', flat: 0.15 }] },
   { id: 'scholar_legacy', name: '老学者的遗泽', good: true, desc: '手札里的思路仍在启发每一位学者。（永久）',
     effects: [{ key: 'research', pct: 0.15 }] },
+  { id: 'herb_warmth', name: '苦艾热汤', good: true, duration: 90, desc: '热腾腾的草药汤驱散了寒意，让人头脑清醒。',
+    effects: [{ key: 'pop:heat', flat: 2 }, { key: 'research', pct: 0.1 }] },
+  { id: 'insulated_walls', name: '双层保暖', good: true, desc: '双层砖木墙体与密封烟道显著锁住了室内热意。（永久）',
+    effects: [{ key: 'pop:heat', flat: 4 }] },
+  { id: 'ash_gale', name: '灰风阻滞', good: false, duration: 120, desc: '漫天白灰随狂风倒灌，户外采伐与行军举步维艰。',
+    effects: [{ key: 'job:woodcutter', pct: -0.2 }, { key: 'job:forager', pct: -0.2 }, { key: 'travel', pct: 0.2 }] },
+  { id: 'pump_repaired', name: '活水畅流', good: true, duration: 180, desc: '修缮一新的压水泵源源不断抽出地下活水，农田与营地生机渐旺。',
+    effects: [{ key: 'job:farmer', pct: 0.15 }, { key: 'pop:immigrate', pct: 0.15 }] },
 ]);
 
 /* 状态型 buff：由 rules.js 的 status 规则按聚落状态自动授予/移除（silent 不写日志，managed 仅作标注） */

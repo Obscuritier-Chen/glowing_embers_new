@@ -129,10 +129,11 @@ function pickChoice(ev) {
   return ok[Math.floor(rng() * ok.length)][1];
 }
 const bOrder = [['hut', s => s.pop >= G.D.housing - 1], ['forager_camp', s => (s.bld.forager_camp || 0) < 1], ['quarry', s => (s.bld.quarry || 0) < 1], ['drafting_table', s => s.pop >= 3],
-  ['field', s => (s.bld.field || 0) < 2], ['woodshed', s => (s.res.wood || 0) >= 95], ['coal_pit', s => !s.bld.coal_pit], ['windmill', s => !s.bld.windmill], ['smithy', s => !s.bld.smithy],
+  ['woodshed', s => (s.res.wood || 0) >= 85], ['coal_pit', s => !s.bld.coal_pit], ['carpenter_guild', s => !s.bld.carpenter_guild], ['brick_kiln', s => !s.bld.brick_kiln],
+  ['field', s => (s.bld.field || 0) < 2], ['windmill', s => !s.bld.windmill], ['smithy', s => !s.bld.smithy],
   ['stone_row', s => (s.bld.stone_row || 0) < 1], ['town_hall', s => !s.bld.town_hall]];
-const jobOrder = ['scholar', 'farmer', 'forager', 'woodcutter', 'quarryman', 'miner', 'smith'];
-const resOrder = ['scouting', 'prospecting', 'three_field', 'wind_power', 'guild_arch', 'smelting', 'relic_study'];
+const jobOrder = ['scholar', 'farmer', 'forager', 'woodcutter', 'quarryman', 'miner', 'carpenter_job', 'mason', 'smith'];
+const resOrder = ['scouting', 'masonry_hearth', 'prospecting', 'carpentry_guild', 'brick_masonry', 'three_field', 'wind_power', 'smelting', 'guild_arch', 'relic_study'];
 function decide() {
   const S = G.S;
   for (const id of ['light_fire', 'gather_wood', 'forage', 'scoop_ash', 'dig_stone']) { const a = G.def('actions', id); if (a && G.actionOk(a)) G.doAction(id); }
